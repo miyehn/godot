@@ -66,7 +66,7 @@ constexpr double SPACE_DEFAULT_SOLVER_ITERATIONS = 8;
 } // namespace
 
 void JoltSpace3D::_pre_step(float p_step) {
-	flush_pending_objects();
+	flush_pending_objects(); // add pending_objects_sleeping and pending_objects_awake to JPH and deep clear the 2 lists
 
 	while (needs_optimization_list.first()) {
 		JoltShapedObject3D *object = needs_optimization_list.first()->self();
